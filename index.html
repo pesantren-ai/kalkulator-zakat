@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Zakat - PESANTREN AI</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f0;color:#222;line-height:1.7}
+header{background:#01579B;color:#fff;text-align:center;padding:20px 14px}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;font-size:14px}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.08);margin-bottom:12px}
+.btn-kembali{display:block;width:100%;padding:13px;margin:12px 0;border-radius:10px;background:#0B5E3F;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input{width:100%;padding:12px;border:1px solid #bbb;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;margin:16px 0;border:none;border-radius:10px;background:#01579B;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.hasil{background:#FFF8DC;border:1px solid #C9A227;border-radius:10px;padding:14px;margin-top:12px}
+footer{background:#0B5E3F;color:#fff;text-align:center;padding:20px 14px;margin-top:20px}
+footer .wrap{padding:0}
+footer .btn-kembali{background:#C9A227;color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Kalkulator Zakat</h1>
+<p>Layanan Ummat - PESANTREN AI</p>
+</header>
+
+<div class="wrap">
+
+<a class="btn-kembali" href="https://pesantren-ai.github.io/">&#8592; Kembali ke Menu Utama</a>
+
+<div class="card">
+<!-- ===== ISI KALKULATOR ZAKAT : BISA DIEDIT / DITEMPEL MULAI DI SINI ===== -->
+
+<h2>1. Zakat Maal (Harta)</h2>
+<p>Nisab zakat maal = 85 gram emas. Zakatnya 2,5% jika sudah mencapai nisab dan haul 1 tahun.</p>
+
+<label>Harga Emas per Gram (Rp)</label>
+<input type="number" id="hargaEmas" placeholder="Contoh: 1300000">
+
+<label>Total Harta yang Dizakati (Rp)</label>
+<input type="number" id="harta" placeholder="Contoh: 150000000">
+
+<button onclick="hitungMaal()">Hitung Zakat Maal</button>
+<div class="hasil" id="hasilMaal">Hasil zakat maal akan tampil di sini.</div>
+
+<h2>2. Zakat Fitrah</h2>
+<p>Zakat fitrah per jiwa = 2,5 kg beras / 3,5 liter, atau uang senilainya.</p>
+
+<label>Jumlah Jiwa</label>
+<input type="number" id="jiwa" value="1" min="1">
+
+<label>Harga Beras per Kg (Rp)</label>
+<input type="number" id="hargaBeras" placeholder="Contoh: 15000">
+
+<button onclick="hitungFitrah()">Hitung Zakat Fitrah</button>
+<div class="hasil" id="hasilFitrah">Hasil zakat fitrah akan tampil di sini.</div>
+
+<p style="font-size:13px">
+Catatan: Ini hitungan sederhana. Untuk zakat perdagangan, pertanian,
+peternakan, rikaz, dan kasus khusus, mohon tanya kepada guru / ahli fikih.
+</p>
+
+<!-- ===== BATAS ISI EDIT / TEMPEL ===== -->
+</div>
+
+</div>
+
+<footer>
+<div class="wrap">
+<b>PESANTREN AI</b><br>
+Program Akhirat Gratis untuk Ummat
+<a class="btn-kembali" href="https://pesantren-ai.github.io/">&#8592; Kembali ke Menu Utama</a>
+</div>
+</footer>
+
+<script>
+function rupiah(n){return 'Rp ' + Math.round(n).toLocaleString('id-ID');}
+function hitungMaal(){
+var harga=Number(document.getElementById('hargaEmas').value)||0;
+var harta=Number(document.getElementById('harta').value)||0;
+var nisab=85*harga;
+if(harga<=0||harta<=0){document.getElementById('hasilMaal').innerHTML='Isi dulu harga emas dan total hartanya.';return;}
+if(harta>=nisab){
+document.getElementById('hasilMaal').innerHTML='Nisab: <b>'+rupiah(nisab)+'</b><br>Harta Anda sudah mencapai nisab.<br>Zakat maal 2,5% = <b>'+rupiah(harta*2.5/100)+'</b>';
+}else{
+document.getElementById('hasilMaal').innerHTML='Nisab: <b>'+rupiah(nisab)+'</b><br>Harta Anda belum mencapai nisab, belum wajib zakat maal.';
+}
+}
+function hitungFitrah(){
+var jiwa=Number(document.getElementById('jiwa').value)||0;
+var harga=Number(document.getElementById('hargaBeras').value)||0;
+if(jiwa<=0){document.getElementById('hasilFitrah').innerHTML='Isi dulu jumlah jiwanya.';return;}
+var beras=jiwa*2.5;
+var teks='Zakat fitrah: <b>'+beras+' kg beras</b> untuk '+jiwa+' jiwa.';
+if(harga>0)teks+='<br>Atau uang senilai: <b>'+rupiah(beras*harga)+'</b>';
+document.getElementById('hasilFitrah').innerHTML=teks;
+}
+</script>
+</body>
+</html>
